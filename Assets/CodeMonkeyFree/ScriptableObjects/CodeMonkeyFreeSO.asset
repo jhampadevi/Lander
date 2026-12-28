@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentVersion: 1.00
   subtype: lunarLanderFree
-  lastShownTimestamp: 1798380766
+  lastShownTimestamp: 1798607067
   lastUpdateResponse:
     version: 1.00
     versionUrl: https://unitycodemonkey.com
-  checkedLastUpdateTimestamp: 1798380766
+  checkedLastUpdateTimestamp: 1798607067
   lastQOTDResponse:
     questionId: 365
     questionText: 'What is the possible error in this code:
@@ -39,25 +39,25 @@ MonoBehaviour:
     answerC: 2 ticks at once
     answerD: 
     answerE: 
-  lastQotdTimestamp: 1798380766
+  lastQotdTimestamp: 1798607067
   lastDynamicHeaderResponse:
     topImageUrl: https://codemonkeyexternal.blob.core.windows.net/external/Misc/aiGameDevLaunch.png
     topText: My decades of indie dev experience applied to the AI age! Out now!
     topLink: aigamedev
     bottomText: FREE Game Dev Insights every week straight to your inbox!
     bottomLink: gamedevreport
-  lastDynamicHeaderTimestamp: 1798380766
+  lastDynamicHeaderTimestamp: 1798607067
   websiteLatestMessage:
     text: <a href="https://cmonkey.co/freecourses">Check out all my FREE courses! Click here!</a>
-  websiteLatestMessageTimestamp: 1798380766
+  websiteLatestMessageTimestamp: 1798607067
   websiteLatestVideos:
     videos:
+    - youTubeId: sqDva8FPA5Q
+      title: Are Game Devs COOKED? xQc's AI Experiment
     - youTubeId: rqXBfNmrJy8
       title: How Steamworks ACTUALLY works!
     - youTubeId: sjPQdhZ1C-U
       title: TOP 10 NEW Systems and Tools DECEMBER 2026! | Unity Asset Store
     - youTubeId: 8hgptynuL7Q
       title: OpenAI SOLVED AI Game Development? (GPT-Ada)
-    - youTubeId: 42nANeYph2I
-      title: Will AI KILL Game Engines? (Unity, Unreal, Godot?)
-  websiteLatestVideosTimestamp: 1798380766
+  websiteLatestVideosTimestamp: 1798607067
