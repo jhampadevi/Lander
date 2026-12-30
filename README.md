@@ -40,4 +40,4 @@ These values are set in the Inspector or at the top of `Lander.cs`:
 
 ## Status
 
-Work in progress. Planned: [add next steps, such as fuel, levels, or a score].
+Work in progress. Planned: Fuel, Levels, and a scoring system.
