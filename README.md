@@ -1,6 +1,6 @@
 # LuaLander CodeMonkey
 
-A 2D lunar lander game built in Unity 6 (6000.7.1f1), following Code Monkey's lander tutorial and extended with my own changes.
+A 2D lunar landing game built in Unity 6, based on Code Monkey's lander tutorial and expanded with custom terrain, scoring, and thruster visuals.
 
 ## Controls
 
@@ -10,34 +10,33 @@ A 2D lunar lander game built in Unity 6 (6000.7.1f1), following Code Monkey's la
 | A | Rotate left |
 | D | Rotate right |
 
-## How it works
+## Gameplay
 
-- **Lander.cs** handles thrust, rotation, and landing checks.
-  - Thrust is applied with `AddForce` along the ship's up direction.
-  - Rotation uses `AddTorque`, so turning follows the physics.
-  - On collision, the script checks the landing angle and impact speed. It logs one of: crash (too steep), crash (too fast), smooth as butter, or soft landing.
-- **Terrain and launchpad** use colliders so the lander can land and crash on them.
-- **Background** uses a recolored rock texture set to repeat.
+Launch from the pad and land upright on a landing pad at a safe speed. The ship must climb above the last contact point by the configured Launch Height before landings count. Landing on terrain, tilting too far, or hitting a pad too fast counts as a crash. Landing scores combine uprightness and impact speed, then apply the pad's score multiplier.
 
-## Tuning
+## Project features
 
-These values are set in the Inspector or at the top of `Lander.cs`:
+- Physics-based thrust and rotation using Unity's 2D Rigidbody.
+- A sculpted lunar landscape with custom rock textures and terrain edges.
+- Launchpad prefabs with score multipliers.
+- Floating, pulsing TextMesh Pro multiplier labels.
+- Thruster particles controlled by flight events.
 
-- `force`: thrust strength (default 700)
-- `turnSpeed`: rotation speed (default 100)
-- `softLandingMagnitude`: the speed above which a landing is a crash (default 4)
-- `butterLandingMagnitude`: the speed below which a landing is smooth (default 1)
-- `minDotVector`: how upright the ship must be to land safely (default 0.90)
+## Opening the project
 
-## Requirements
+Open the project in Unity 6000.7.1f1 and load `Assets/Scenes/SampleScene.unity`. Press Play to fly.
 
-- Unity 6 (6000.7.1f1 or newer)
-- Input System package
+Flight and landing settings are editable on the Lander component in the Inspector. Each LandingPad component has a score multiplier. The LanderVisuals component holds references to the three thruster particle systems.
+
+## Main scripts
+
+| Script | Purpose |
+| --- | --- |
+| `Lander.cs` | Flight controls, collision checks, and landing score calculation |
+| `LandingPad.cs` | Pad score multiplier |
+| `LanderVisuals.cs` | Thruster particle emissions |
+| `ScoreTextAnimation.cs` | Floating and pulsing score labels |
 
 ## Credits
 
-- Tutorial: Code Monkey
-
-## Status
-
-Work in progress. Planned: Fuel, Levels, and a scoring system.
+Based on Code Monkey's lunar lander tutorial.
