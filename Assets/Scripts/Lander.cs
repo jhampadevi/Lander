@@ -1,15 +1,27 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Lander : MonoBehaviour
 {
-    float force = 700f;
-    float turnSpeed = 100f;
-    [SerializeField] private float launchHeight = 3f; // must climb this far above the last contact to launch
+    public event EventHandler OnUpForce;
+    public event EventHandler OnLeftForce;
+    public event EventHandler OnRightForce;
+    public event EventHandler OnBeforeForce;
+
+    [SerializeField] private float force = 15f;
+    [SerializeField] private float turnSpeed = 1.5f;
+    [SerializeField] private float launchHeight = 3f;
+
+    [SerializeField] private float softLandingMagnitude = 4f;
+    [SerializeField] private float butterLandingMagnitude = 1f;
+    [SerializeField] private float minDotVector = 0.90f;
 
     private Rigidbody2D landerRigidBody2d;
-    private float referenceY;   // height of the last contact before launch
+    private float referenceY;
     private bool hasLaunched = false;
+    private bool isFlying  = true;
+    
 
     private void Awake()
     {
@@ -17,46 +29,59 @@ public class Lander : MonoBehaviour
         referenceY = transform.position.y;
     }
 
-    private void FixedUpdate()
+    private void FixedUpdate() // IS CALLED EVERY FRAME!!
     {
+        OnBeforeForce?.Invoke(this,EventArgs.Empty);
+
         if (!hasLaunched && transform.position.y - referenceY >= launchHeight)
         {
             hasLaunched = true;
+            //isFlying = true;
             Debug.Log("Launched!");
         }
+        if (!isFlying)  // HAREK FRAME MA CHECK IF THE SHIP HAS LANDED OR NOT.
+        {
+            Debug.Log("NOT FLYING CANNOT CONTROL THE SHIP RN.");
+            return;
+        }
+
 
         if (Keyboard.current.wKey.isPressed)
         {
-            landerRigidBody2d.AddForce(force * transform.up * Time.fixedDeltaTime);
+
+            landerRigidBody2d.AddForce(force * transform.up);
+            OnUpForce?.Invoke(this,EventArgs.Empty);
         }
         if (Keyboard.current.aKey.isPressed)
         {
-            landerRigidBody2d.AddTorque(turnSpeed * Time.fixedDeltaTime);
+            landerRigidBody2d.AddTorque(turnSpeed);
+            OnLeftForce?.Invoke(this, EventArgs.Empty);
+
         }
         if (Keyboard.current.dKey.isPressed)
         {
-            landerRigidBody2d.AddTorque(-turnSpeed * Time.fixedDeltaTime);
+            landerRigidBody2d.AddTorque(-turnSpeed);
+            OnRightForce?.Invoke(this, EventArgs.Empty);
+
         }
+
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (!hasLaunched)
         {
-            // Before launch, every contact becomes the new starting point, so hops don't count
+            // Before launch, every contact becomes the new starting point.
             referenceY = transform.position.y;
             return;
         }
 
         if (!collision.gameObject.TryGetComponent(out LandingPad landingPad))
         {
+            isFlying = false;  // TERRAIN MA CRASH HUDA CANNOT FLY ANYMORE.
             Debug.Log("Crashed on Terrain!");
             return;
         }
-
-        float softLandingMagnitude = 4f;
-        float butterLandingMagnitude = 1f;
-        float minDotVector = 0.90f;
 
         float dotVector = Vector2.Dot(Vector2.up, transform.up);
         float impactSpeed = collision.relativeVelocity.magnitude;
@@ -64,19 +89,25 @@ public class Lander : MonoBehaviour
         if (dotVector < minDotVector)
         {
             Debug.Log("Crash: landing angle too steep");
+            isFlying = false; // CANNOT FLY
             return;
         }
         else if (impactSpeed > softLandingMagnitude)
         {
             Debug.Log("Crash: hard landing!");
+            isFlying = false; // CANNOT FLY
             return;
         }
-        else if (impactSpeed <= butterLandingMagnitude)
+
+        // We reached the pad safely.
+        if (impactSpeed <= butterLandingMagnitude)
         {
+            //isFlying = true;
             Debug.Log("Smooth as butter!");
         }
         else
         {
+
             Debug.Log("Soft landing");
         }
 
@@ -91,7 +122,9 @@ public class Lander : MonoBehaviour
         float gentleness = Mathf.Clamp01((softLandingMagnitude - impactSpeed) / softLandingMagnitude);
         float landingSpeedScore = maxScoreLandingSpeed * gentleness;
 
-        Debug.Log("Landing Angle Score: " + landingAngleScore);
-        Debug.Log("Landing Speed Score: " + landingSpeedScore);
+        //Debug.Log("Landing Angle Score: " + landingAngleScore);
+        //Debug.Log("Landing Speed Score: " + landingSpeedScore);
+        int totalScore = Mathf.RoundToInt((landingAngleScore + landingSpeedScore) * landingPad.getScoreMultiplier());
+        Debug.Log("Total Score:"+totalScore);
     }
 }
