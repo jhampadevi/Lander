@@ -6,3 +6,7 @@
 [Ll]ogs/
 [Uu]serSettings/
 .vs/
+.vs/
+*.csproj
+*.sln
+*.slnx
