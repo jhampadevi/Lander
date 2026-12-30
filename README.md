@@ -37,7 +37,6 @@ These values are set in the Inspector or at the top of `Lander.cs`:
 ## Credits
 
 - Tutorial: Code Monkey
-- Art: [add the source or credit for your sprites]
 
 ## Status
 
