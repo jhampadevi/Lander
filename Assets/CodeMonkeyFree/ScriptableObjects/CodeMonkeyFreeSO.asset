@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentVersion: 1.00
   subtype: lunarLanderFree
-  lastShownTimestamp: 1798607067
+  lastShownTimestamp: 1798695187
   lastUpdateResponse:
     version: 1.00
     versionUrl: https://unitycodemonkey.com
-  checkedLastUpdateTimestamp: 1798607067
+  checkedLastUpdateTimestamp: 1798695187
   lastQOTDResponse:
     questionId: 365
     questionText: 'What is the possible error in this code:
@@ -39,17 +39,17 @@ MonoBehaviour:
     answerC: 2 ticks at once
     answerD: 
     answerE: 
-  lastQotdTimestamp: 1798607067
+  lastQotdTimestamp: 1798695187
   lastDynamicHeaderResponse:
     topImageUrl: https://codemonkeyexternal.blob.core.windows.net/external/Misc/aiGameDevLaunch.png
     topText: My decades of indie dev experience applied to the AI age! Out now!
     topLink: aigamedev
     bottomText: FREE Game Dev Insights every week straight to your inbox!
     bottomLink: gamedevreport
-  lastDynamicHeaderTimestamp: 1798607067
+  lastDynamicHeaderTimestamp: 1798695187
   websiteLatestMessage:
     text: <a href="https://cmonkey.co/freecourses">Check out all my FREE courses! Click here!</a>
-  websiteLatestMessageTimestamp: 1798607067
+  websiteLatestMessageTimestamp: 1798695187
   websiteLatestVideos:
     videos:
     - youTubeId: sqDva8FPA5Q
@@ -60,4 +60,4 @@ MonoBehaviour:
       title: TOP 10 NEW Systems and Tools DECEMBER 2026! | Unity Asset Store
     - youTubeId: 8hgptynuL7Q
       title: OpenAI SOLVED AI Game Development? (GPT-Ada)
-  websiteLatestVideosTimestamp: 1798607067
+  websiteLatestVideosTimestamp: 1798695187
