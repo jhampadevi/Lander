@@ -42,3 +42,8 @@ Thumbs.db
 Desktop.ini
 
 # Keep Unity assets, their .meta files, Packages and ProjectSettings tracked.
+
+# Generated local assistant and editor state
+/AGENTS.md
+.vscode/
+.fleet/
