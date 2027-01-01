@@ -1,12 +1,44 @@
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]serSettings/
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Cc]rashReports/
+
+# Visual Studio and other IDE caches
 .vs/
-.vs/
-*.csproj
-*.sln
-*.slnx
+.idea/
+*.user
+*.userprefs
+*.suo
+*.sln.docstates
+*.opendb
+*.VC.db
+
+# Unity-generated IDE project files at the repository root
+/*.csproj
+/*.sln
+/*.slnx
+/*.unityproj
+/*.booproj
+
+# Generated debugging and crash files at the repository root
+/*.pidb
+/*.pdb
+/*.mdb
+/*.svd
+/*.log
+/sysinfo.txt
+/crashlytics-build.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep Unity assets, their .meta files, Packages and ProjectSettings tracked.
